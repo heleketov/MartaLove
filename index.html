@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Марта 💖</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: #b5179e;
+
+    /* ОДИН СПЛОШНОЙ ГРАДИЕНТ */
+    background: linear-gradient(160deg,
+        #ffe3f1 0%,
+        #ffc6e2 45%,
+        #ff9fcf 100%);
+}
+
+/* Контент */
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 30px 15px;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 46px);
+    margin-bottom: 10px;
+}
+
+.date {
+    font-size: clamp(18px, 4vw, 22px);
+    margin-bottom: 25px;
+    color: #ff4d6d;
+}
+
+/* Карточка */
+.card {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    padding: 30px 20px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Кнопка */
+button {
+    padding: 16px 36px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Тексты */
+.love-text {
+    display: none;
+    margin-top: 25px;
+    font-size: clamp(16px, 4vw, 20px);
+    line-height: 1.6;
+}
+
+/* Анимированная подпись */
+.signature {
+    margin-top: 30px;
+    font-size: clamp(26px, 7vw, 36px);
+    font-weight: bold;
+    color: #ff1f4a;
+    text-shadow: 0 0 12px rgba(255, 31, 74, 0.6);
+    min-height: 1.4em;
+}
+
+/* Hello Kitty */
+.kitty {
+    position: absolute;
+    bottom: -80px;
+    width: clamp(40px, 10vw, 60px);
+    pointer-events: none;
+    animation: kittyUp linear infinite;
+    opacity: 0.85;
+    z-index: 1;
+}
+
+@keyframes kittyUp {
+    from { transform: translateY(0) rotate(0deg); }
+    to { transform: translateY(-130vh) rotate(360deg); }
+}
+
+/* Сердечки */
+.heart {
+    position: absolute;
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 999;
+    animation: heartBoom 2.5s ease-out forwards;
+}
+
+@keyframes heartBoom {
+    0% {
+        transform: translate(0,0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.7);
+        opacity: 0;
+    }
+}
+
+/* Свечение текста */
+.glow {
+    animation: glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px rgba(255, 31, 74, 0.6); }
+    50% { text-shadow: 0 0 25px rgba(255, 31, 74, 0.9); }
+    100% { text-shadow: 0 0 10px rgba(255, 31, 74, 0.6); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>С Днём Рождения, Марта 🎂💖</h1>
+    <div class="date">✨ 16 февраля ✨</div>
+
+    <div class="card">
+        <button onclick="showLove()">Нажми меня 💕</button>
+
+        <div class="love-text" id="loveText">
+            Марта, с днём рождения ❤️<br><br>
+            Ты — самое ценное в моей жизни.  
+            Я люблю тебя всем сердцем и каждым днём всё сильнее 💫  
+            Пусть ты всегда улыбаешься,  
+            а я всегда буду рядом 💘
+        </div>
+
+        <div class="signature" id="signature"></div>
+    </div>
+</div>
+
+<!-- Музыка -->
+<audio id="music" preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_7d0a0e7df3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const kittyImg = "https://img.icons8.com/color/96/hello-kitty.png";
+
+/* Hello Kitty */
+for (let i = 0; i < 12; i++) {
+    const kitty = document.createElement("img");
+    kitty.src = kittyImg;
+    kitty.className = "kitty";
+    kitty.style.left = Math.random() * 100 + "vw";
+    kitty.style.animationDuration = (12 + Math.random() * 10) + "s";
+    kitty.style.animationDelay = Math.random() * 6 + "s";
+    document.body.appendChild(kitty);
+}
+
+/* Печатание текста */
+function typeText(el, text, speed) {
+    el.textContent = "";
+    el.classList.remove("glow");
+    let i = 0;
+    const timer = setInterval(() => {
+        el.textContent += text[i];
+        i++;
+        if (i >= text.length) {
+            clearInterval(timer);
+            el.classList.add("glow");
+        }
+    }, speed);
+}
+
+/* Кнопка */
+function showLove() {
+
+    // Музыка — первым действием
+    const music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play().catch(() => {});
+
+    document.getElementById("loveText").style.display = "block";
+
+    const signature = document.getElementById("signature");
+    typeText(signature, "Я тебя люблю ❤️", 120);
+
+    // Сердечки в случайной точке
+    const startX = Math.random() * window.innerWidth;
+    const startY = Math.random() * window.innerHeight;
+
+    for (let i = 0; i < 70; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        const x = (Math.random() - 0.5) * 700;
+        const y = (Math.random() - 0.5) * 700;
+
+        heart.style.setProperty("--x", x + "px");
+        heart.style.setProperty("--y", y + "px");
+
+        heart.style.left = startX + "px";
+        heart.style.top = startY + "px";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2500);
+    }
+}
+</script>
+
+</body>
+</html>
+
